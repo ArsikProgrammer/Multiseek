@@ -1,0 +1,34 @@
+{
+  "label": "drone · dent",
+  "expected": {
+    "verdict": "review_needed",
+    "categories": [
+      "dent"
+    ]
+  },
+  "request": {
+    "act_id": "act-demo-drone",
+    "unit_id": "unit-demo-drone",
+    "equipment_type": "drone",
+    "handover_photos": [
+      {
+        "angle": "top",
+        "url": "demo://dataset/demo_acts/img/drone_top_handover.jpg"
+      },
+      {
+        "angle": "folded",
+        "url": "demo://dataset/demo_acts/img/drone_folded_handover.jpg"
+      }
+    ],
+    "return_photos": [
+      {
+        "angle": "top",
+        "url": "demo://dataset/demo_acts/img/drone_top_return.jpg"
+      },
+      {
+        "angle": "folded",
+        "url": "demo://dataset/demo_acts/img/drone_folded_return.jpg"
+      }
+    ]
+  }
+}

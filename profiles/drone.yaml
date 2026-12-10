@@ -1,0 +1,7 @@
+# Drones: small parts, propellers and gimbals.
+sensitivity: 1.10
+structural_min_delta: 0.030
+min_blob_px: 30
+min_area_fraction: 0.00002
+edge_gap: 0.14
+verdict_min_confidence: 0.55

@@ -1,0 +1,34 @@
+{
+  "label": "laptop · chip",
+  "expected": {
+    "verdict": "review_needed",
+    "categories": [
+      "chip"
+    ]
+  },
+  "request": {
+    "act_id": "act-demo-laptop",
+    "unit_id": "unit-demo-laptop",
+    "equipment_type": "laptop",
+    "handover_photos": [
+      {
+        "angle": "lid",
+        "url": "demo://dataset/demo_acts/img/laptop_lid_handover.jpg"
+      },
+      {
+        "angle": "deck",
+        "url": "demo://dataset/demo_acts/img/laptop_deck_handover.jpg"
+      }
+    ],
+    "return_photos": [
+      {
+        "angle": "lid",
+        "url": "demo://dataset/demo_acts/img/laptop_lid_return.jpg"
+      },
+      {
+        "angle": "deck",
+        "url": "demo://dataset/demo_acts/img/laptop_deck_return.jpg"
+      }
+    ]
+  }
+}

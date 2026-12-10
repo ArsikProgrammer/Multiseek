@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multiseek — фотоконтроль оборудования</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="grid-bg"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">◈</div>
+    <div>
+      <div class="brand-name">Multiseek</div>
+      <div class="brand-sub">сравнение состояния оборудования</div>
+    </div>
+  </div>
+  <div class="top-actions">
+    <span class="pill" id="health"><i></i> проверка связи</span>
+    <input id="apiKey" class="key" type="password" placeholder="ключ доступа" autocomplete="off">
+    <select id="demoSelect" class="select sm" title="Демо-набор">
+      <option value="">демо-акт…</option>
+    </select>
+    <button class="btn ghost" id="loadDemo">Загрузить демо</button>
+  </div>
+</header>
+
+<main>
+  <section class="intro">
+    <div>
+      <div class="eyebrow">Пилот · Yume.Rent · API v1</div>
+      <h1>Фото при выдаче и возврате.<br><span>Различия — как доказательства.</span></h1>
+      <p class="lead">
+        Система совмещает ракурсы, компенсирует свет и находит области изменения.
+        Решение о повреждении принимает сотрудник — сервис только показывает основания
+        с уверенностью и разметкой.
+      </p>
+    </div>
+    <div class="intro-stats">
+      <div><b>≤ 60 с</b><span>на акт</span></div>
+      <div><b>6</b><span>категорий</span></div>
+      <div><b>JSON</b><span>REST / HTTPS</span></div>
+    </div>
+  </section>
+
+  <section class="panel form-panel">
+    <div class="panel-head">
+      <div class="panel-title"><span>01</span> Данные акта</div>
+      <div class="panel-hint">Идентификаторы и два набора снимков с ракурсами</div>
+    </div>
+    <div class="form-grid">
+      <label class="field"><span>ID акта</span><input id="actId" value="act-001"></label>
+      <label class="field"><span>ID единицы</span><input id="unitId" value="unit-001"></label>
+      <label class="field"><span>Тип оборудования</span>
+        <select id="equipmentType">
+          <option value="camera">camera</option>
+          <option value="laptop">laptop</option>
+          <option value="drone">drone</option>
+          <option value="monitor">monitor</option>
+          <option value="tool">tool</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="sets">
+      <div class="set" id="setHandover">
+        <div class="set-head">
+          <div><i class="dot green"></i> При выдаче</div>
+          <button class="btn mini" data-add="handover">+ ракурс</button>
+        </div>
+        <div class="rows" id="rowsHandover"></div>
+        <label class="drop" data-drop="handover">
+          <input type="file" accept="image/*" multiple hidden data-file="handover">
+          <span>Перетащите фото или нажмите</span>
+        </label>
+      </div>
+      <div class="set" id="setReturn">
+        <div class="set-head">
+          <div><i class="dot amber"></i> При возврате</div>
+          <button class="btn mini" data-add="return">+ ракурс</button>
+        </div>
+        <div class="rows" id="rowsReturn"></div>
+        <label class="drop" data-drop="return">
+          <input type="file" accept="image/*" multiple hidden data-file="return">
+          <span>Перетащите фото или нажмите</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="submit-row">
+      <div class="submit-note" id="submitNote">
+        Изображения передаются по защищённому каналу. Ссылки временные.
+      </div>
+      <button class="btn primary" id="runBtn"><span class="spinner"></span> Проверить акт</button>
+    </div>
+  </section>
+
+  <section id="errorBox" class="panel error hidden"></section>
+
+  <section id="results" class="hidden">
+    <div class="verdict-card" id="verdictCard">
+      <div class="verdict-icon" id="verdictIcon">!</div>
+      <div class="verdict-body">
+        <div class="verdict-title" id="verdictTitle"></div>
+        <div class="verdict-sub" id="verdictSub"></div>
+        <div class="reasons" id="reasons"></div>
+      </div>
+      <div class="verdict-meta">
+        <div><b id="timeValue">—</b><span>время</span></div>
+        <div><b id="diffCount">—</b><span>различий</span></div>
+        <div><b id="profileValue">—</b><span>профиль</span></div>
+      </div>
+      <div class="verdict-actions">
+        <button class="btn ghost" id="reportBtn">Отчёт HTML</button>
+        <button class="btn ghost danger" id="deleteBtn">Удалить данные</button>
+      </div>
+    </div>
+
+    <div class="tabs" id="tabs"></div>
+
+    <div class="workspace">
+      <div class="viewer-wrap panel">
+        <div class="viewer-head">
+          <div class="pair-title" id="pairTitle">Ракурс</div>
+          <div class="viewer-tools">
+            <label class="switch"><input type="checkbox" id="toggleBoxes" checked><span>рамки</span></label>
+            <label class="switch"><input type="checkbox" id="toggleHeat"><span>карта</span></label>
+            <label class="slider-label">смешение <input type="range" id="blend" min="0" max="100" value="100"></label>
+            <button class="btn mini" id="resetView">сброс</button>
+          </div>
+        </div>
+        <div class="canvas-host" id="canvasHost">
+          <canvas id="canvas"></canvas>
+          <div class="canvas-empty" id="canvasEmpty">Нет снимков для этого ракурса</div>
+          <div class="zoom-hint">колесо — масштаб · перетаскивание — сдвиг</div>
+        </div>
+        <div class="viewer-foot" id="viewerFoot"></div>
+      </div>
+
+      <aside class="side panel">
+        <div class="side-title">Различия</div>
+        <div id="diffList" class="diff-list"></div>
+        <div class="side-title" style="margin-top:18px;">Ответ API</div>
+        <pre class="json" id="jsonView"></pre>
+      </aside>
+    </div>
+  </section>
+
+  <section class="panel process">
+    <div class="panel-head">
+      <div class="panel-title"><span>02</span> Как это работает</div>
+      <div class="panel-hint">Каждый шаг объясним</div>
+    </div>
+    <div class="steps">
+      <div class="step"><b>1</b><h3>Сопоставление</h3><p>SIFT + RANSAC находят гомографию ракурса. ECC-гомография — резервный путь.</p></div>
+      <div class="step"><b>2</b><h3>Свет и цвет</h3><p>Робастная коррекция по каналам LAB и снятие гладкого поля освещения.</p></div>
+      <div class="step"><b>3</b><h3>Четыре детектора</h3><p>Яркость, цвет, тонкие гребни, потеря краёв. Ансамбль снижает пропуски.</p></div>
+      <div class="step"><b>4</b><h3>Категория и уверенность</h3><p>Форма, контраст, кайма и цвет дают категорию и калиброванную оценку.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div>Multiseek · пилотный прототип · решение о повреждении и ответственности принимает сотрудник</div>
+  <div>Изображения не используются для обучения моделей третьих лиц. Данные удаляются по запросу.</div>
+</footer>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

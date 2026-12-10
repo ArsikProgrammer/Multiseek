@@ -1,0 +1,21 @@
+{
+  "case_id": "case_0071",
+  "base": "monitor_front.jpg",
+  "unit": "monitor",
+  "equipment_type": "monitor",
+  "angle": "front",
+  "category": "dent",
+  "clean": false,
+  "bbox": [
+    944,
+    531,
+    1035,
+    623
+  ],
+  "area_fraction": 0.00537,
+  "paths": {
+    "handover": "dataset/cases/case_0071/handover.jpg",
+    "return": "dataset/cases/case_0071/return.jpg",
+    "mask": "dataset/cases/case_0071/mask.png"
+  }
+}

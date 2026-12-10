@@ -1,0 +1,21 @@
+{
+  "case_id": "case_0023",
+  "base": "laptop_lid.jpg",
+  "unit": "laptop",
+  "equipment_type": "laptop",
+  "angle": "lid",
+  "category": "scratch",
+  "clean": false,
+  "bbox": [
+    349,
+    710,
+    650,
+    951
+  ],
+  "area_fraction": 0.00209,
+  "paths": {
+    "handover": "dataset/cases/case_0023/handover.jpg",
+    "return": "dataset/cases/case_0023/return.jpg",
+    "mask": "dataset/cases/case_0023/mask.png"
+  }
+}

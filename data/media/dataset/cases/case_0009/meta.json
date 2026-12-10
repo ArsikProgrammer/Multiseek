@@ -1,0 +1,21 @@
+{
+  "case_id": "case_0009",
+  "base": "camera_front.jpg",
+  "unit": "camera",
+  "equipment_type": "camera",
+  "angle": "front",
+  "category": "contamination",
+  "clean": false,
+  "bbox": [
+    920,
+    456,
+    981,
+    523
+  ],
+  "area_fraction": 0.0024,
+  "paths": {
+    "handover": "dataset/cases/case_0009/handover.jpg",
+    "return": "dataset/cases/case_0009/return.jpg",
+    "mask": "dataset/cases/case_0009/mask.png"
+  }
+}

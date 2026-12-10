@@ -1,0 +1,21 @@
+{
+  "case_id": "case_0067",
+  "base": "monitor_front.jpg",
+  "unit": "monitor",
+  "equipment_type": "monitor",
+  "angle": "front",
+  "category": "scratch",
+  "clean": false,
+  "bbox": [
+    481,
+    286,
+    803,
+    314
+  ],
+  "area_fraction": 0.00129,
+  "paths": {
+    "handover": "dataset/cases/case_0067/handover.jpg",
+    "return": "dataset/cases/case_0067/return.jpg",
+    "mask": "dataset/cases/case_0067/mask.png"
+  }
+}

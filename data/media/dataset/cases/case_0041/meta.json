@@ -1,0 +1,21 @@
+{
+  "case_id": "case_0041",
+  "base": "laptop_deck.jpg",
+  "unit": "laptop",
+  "equipment_type": "laptop",
+  "angle": "deck",
+  "category": "other",
+  "clean": false,
+  "bbox": [
+    483,
+    456,
+    531,
+    507
+  ],
+  "area_fraction": 0.00134,
+  "paths": {
+    "handover": "dataset/cases/case_0041/handover.jpg",
+    "return": "dataset/cases/case_0041/return.jpg",
+    "mask": "dataset/cases/case_0041/mask.png"
+  }
+}

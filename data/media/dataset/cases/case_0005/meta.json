@@ -1,0 +1,21 @@
+{
+  "case_id": "case_0005",
+  "base": "camera_front.jpg",
+  "unit": "camera",
+  "equipment_type": "camera",
+  "angle": "front",
+  "category": "dent",
+  "clean": false,
+  "bbox": [
+    322,
+    294,
+    430,
+    396
+  ],
+  "area_fraction": 0.00707,
+  "paths": {
+    "handover": "dataset/cases/case_0005/handover.jpg",
+    "return": "dataset/cases/case_0005/return.jpg",
+    "mask": "dataset/cases/case_0005/mask.png"
+  }
+}

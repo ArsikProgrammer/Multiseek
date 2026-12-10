@@ -1,0 +1,21 @@
+{
+  "case_id": "case_0081",
+  "base": "monitor_back.jpg",
+  "unit": "monitor",
+  "equipment_type": "monitor",
+  "angle": "back",
+  "category": "chip",
+  "clean": false,
+  "bbox": [
+    767,
+    583,
+    787,
+    596
+  ],
+  "area_fraction": 0.00013,
+  "paths": {
+    "handover": "dataset/cases/case_0081/handover.jpg",
+    "return": "dataset/cases/case_0081/return.jpg",
+    "mask": "dataset/cases/case_0081/mask.png"
+  }
+}

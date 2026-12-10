@@ -1,0 +1,21 @@
+{
+  "case_id": "case_0052",
+  "base": "drone_top.jpg",
+  "unit": "drone",
+  "equipment_type": "drone",
+  "angle": "top",
+  "category": "other",
+  "clean": false,
+  "bbox": [
+    709,
+    659,
+    744,
+    696
+  ],
+  "area_fraction": 0.00073,
+  "paths": {
+    "handover": "dataset/cases/case_0052/handover.jpg",
+    "return": "dataset/cases/case_0052/return.jpg",
+    "mask": "dataset/cases/case_0052/mask.png"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "case_id": "case_0072",
+  "base": "monitor_front.jpg",
+  "unit": "monitor",
+  "equipment_type": "monitor",
+  "angle": "front",
+  "category": "missing_part",
+  "clean": false,
+  "bbox": [
+    551,
+    658,
+    596,
+    703
+  ],
+  "area_fraction": 0.00138,
+  "paths": {
+    "handover": "dataset/cases/case_0072/handover.jpg",
+    "return": "dataset/cases/case_0072/return.jpg",
+    "mask": "dataset/cases/case_0072/mask.png"
+  }
+}

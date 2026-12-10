@@ -1,0 +1,10 @@
+# Cameras: dark glossy bodies, fine scratches, strong specular highlights.
+sensitivity: 1.12
+structural_min_delta: 0.038
+structural_z: 5.5
+chroma_min_delta: 6.5
+ridge_min_delta: 11.0
+reflection_value: 238
+texture_guard: 0.20
+glossy: true
+verdict_min_confidence: 0.54

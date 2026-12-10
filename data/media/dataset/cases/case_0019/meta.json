@@ -1,0 +1,21 @@
+{
+  "case_id": "case_0019",
+  "base": "camera_back.jpg",
+  "unit": "camera",
+  "equipment_type": "camera",
+  "angle": "back",
+  "category": "other",
+  "clean": false,
+  "bbox": [
+    803,
+    252,
+    857,
+    309
+  ],
+  "area_fraction": 0.00165,
+  "paths": {
+    "handover": "dataset/cases/case_0019/handover.jpg",
+    "return": "dataset/cases/case_0019/return.jpg",
+    "mask": "dataset/cases/case_0019/mask.png"
+  }
+}

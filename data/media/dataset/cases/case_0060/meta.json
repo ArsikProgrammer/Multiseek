@@ -1,0 +1,21 @@
+{
+  "case_id": "case_0060",
+  "base": "drone_folded.jpg",
+  "unit": "drone",
+  "equipment_type": "drone",
+  "angle": "folded",
+  "category": "dent",
+  "clean": false,
+  "bbox": [
+    777,
+    225,
+    918,
+    351
+  ],
+  "area_fraction": 0.01127,
+  "paths": {
+    "handover": "dataset/cases/case_0060/handover.jpg",
+    "return": "dataset/cases/case_0060/return.jpg",
+    "mask": "dataset/cases/case_0060/mask.png"
+  }
+}
