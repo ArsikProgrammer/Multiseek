@@ -1,26 +1,5 @@
-# Python
-__pycache__/
-*.py[cod]
-.venv/
-venv/
 build/
-*.egg-info/
-
-# Secrets
-.env
-
-# Runtime data
-data/runs/
-data/uploads/
-data/tmp/
-data/media/runs/
-.freebuff/
-reports/eval_*.json
-reports/eval_*.html
-
-# OS / IDE
+.gradle/
 .idea/
-.vscode/
-.DS_Store
-Thumbs.db
+*.iml
 *.log

@@ -1,0 +1,11 @@
+# Gradle wrapper должен остаться с LF: иначе ./gradlew не запускается в bash.
+gradlew text eol=lf
+*.sh text eol=lf
+*.bat text eol=crlf
+*.java text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.sql text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.kts text eol=lf

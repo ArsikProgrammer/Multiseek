@@ -1,8 +1,0 @@
-# Laptops: large flat surfaces, fingerprints and dents are common.
-sensitivity: 1.05
-structural_min_delta: 0.032
-chroma_min_delta: 6.0
-ridge_min_delta: 8.0
-min_area_fraction: 0.000025
-verdict_min_confidence: 0.55
-ridge_min_delta: 12.0

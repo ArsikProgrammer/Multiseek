@@ -1,6 +1,0 @@
-# Monitors and displays: screens produce reflections and gradients.
-sensitivity: 1.0
-structural_min_delta: 0.040
-reflection_value: 226
-texture_guard: 0.22
-verdict_min_confidence: 0.57

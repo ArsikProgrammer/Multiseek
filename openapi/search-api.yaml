@@ -1,0 +1,449 @@
+openapi: 3.0.3
+info:
+  title: API поиска по документам
+  version: 0.1.0
+  description: |
+    Полнотекстовый поиск по корпусу документов с переходом к месту на странице.
+    Права доступа задаёт платформа в заголовке X-Perm-Mask. Поиск только применяет
+    эту маску: файл, у которого требуемые биты не входят в маску пользователя,
+    не попадает ни в выдачу, ни в счётчики, ни в подсказки.
+servers:
+  - url: http://localhost:8080
+security:
+  - bearerAuth: []
+paths:
+  /v1/search:
+    post:
+      summary: Полнотекстовый поиск
+      parameters:
+        - $ref: '#/components/parameters/PermMask'
+        - $ref: '#/components/parameters/RequestId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SearchRequest'
+      responses:
+        '200':
+          description: Результаты поиска
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SearchResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/ServerError'
+  /v1/suggest:
+    get:
+      summary: Подсказки по словам
+      description: Только из файлов, доступных пользователю.
+      parameters:
+        - $ref: '#/components/parameters/PermMask'
+        - name: prefix
+          in: query
+          required: true
+          schema:
+            type: string
+            minLength: 2
+            maxLength: 64
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 20
+            default: 10
+      responses:
+        '200':
+          description: Список подсказок
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [suggestions]
+                properties:
+                  suggestions:
+                    type: array
+                    items:
+                      type: string
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /v1/documents/{contentHash}/reindex:
+    post:
+      summary: Переиндексация одного документа
+      parameters:
+        - name: contentHash
+          in: path
+          required: true
+          schema:
+            type: string
+            pattern: '^[a-f0-9]{64}$'
+      responses:
+        '202':
+          description: Задание принято
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /v1/admin/queues:
+    get:
+      summary: Состояние очередей
+      responses:
+        '200':
+          description: Счётчики очередей
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  required: [topic, pending, failed]
+                  properties:
+                    topic:
+                      type: string
+                    pending:
+                      type: integer
+                    failed:
+                      type: integer
+                    oldestAgeSeconds:
+                      type: integer
+  /v1/admin/failures:
+    get:
+      summary: Документы с ошибками обработки
+      parameters:
+        - name: page
+          in: query
+          schema:
+            type: integer
+            minimum: 0
+            default: 0
+        - name: size
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+      responses:
+        '200':
+          description: Список ошибок
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items, total]
+                properties:
+                  total:
+                    type: integer
+                  items:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        contentHash:
+                          type: string
+                        stage:
+                          type: string
+                        attempts:
+                          type: integer
+                        error:
+                          type: string
+                        updatedAt:
+                          type: string
+                          format: date-time
+  /v1/health:
+    get:
+      summary: Проверка живости и готовности зависимостей
+      security: []
+      responses:
+        '200':
+          description: Состояние
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum: [UP, DEGRADED]
+                  elasticsearch:
+                    type: string
+                  postgres:
+                    type: string
+                  kafka:
+                    type: string
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+  parameters:
+    PermMask:
+      name: X-Perm-Mask
+      in: header
+      required: true
+      description: Битовая маска разрешений пользователя. Формирует платформа.
+      schema:
+        type: integer
+        format: int64
+        minimum: 0
+    RequestId:
+      name: X-Request-Id
+      in: header
+      required: false
+      schema:
+        type: string
+  responses:
+    BadRequest:
+      description: Ошибка в запросе
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    Unauthorized:
+      description: Нет токена или он неверный
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    NotFound:
+      description: Объект не найден
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    TooManyRequests:
+      description: Превышен лимит запросов
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    ServerError:
+      description: Внутренняя ошибка
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+  schemas:
+    Problem:
+      type: object
+      required: [type, title, status]
+      properties:
+        type:
+          type: string
+        title:
+          type: string
+        status:
+          type: integer
+        detail:
+          type: string
+        requestId:
+          type: string
+    SearchRequest:
+      type: object
+      required: [query]
+      properties:
+        query:
+          type: string
+          minLength: 1
+          maxLength: 512
+          example: договор поставки
+        mode:
+          type: string
+          enum: [WORDS, PHRASE]
+          default: WORDS
+          description: WORDS — все слова; PHRASE — точная фраза, в том числе на границе блоков и страниц.
+        languageScope:
+          type: string
+          enum: [ALL, ORIGINALS]
+          default: ALL
+        languages:
+          type: array
+          description: Пусто — все языки.
+          items:
+            type: string
+            enum: [ru, kk, en, und]
+        hitsPerDocument:
+          type: integer
+          minimum: 1
+          maximum: 10
+          default: 3
+        page:
+          type: integer
+          minimum: 0
+          default: 0
+        size:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+        sort:
+          type: object
+          properties:
+            by:
+              type: string
+              enum: [RELEVANCE, ATTRIBUTE]
+              default: RELEVANCE
+            attribute:
+              type: string
+              description: Имя атрибута при by = ATTRIBUTE.
+            direction:
+              type: string
+              enum: [ASC, DESC]
+              default: ASC
+        filters:
+          type: array
+          items:
+            $ref: '#/components/schemas/Filter'
+    Filter:
+      type: object
+      required: [attribute, type]
+      properties:
+        attribute:
+          type: string
+          description: Имя атрибута файла.
+        type:
+          type: string
+          enum: [STRING, NUMBER, DATE, DICTIONARY, PERMISSIONS]
+        match:
+          type: string
+          enum: [EXACT, CONTAINS]
+          default: EXACT
+          description: Для STRING.
+        value:
+          type: string
+        from:
+          type: string
+          description: Начало диапазона для NUMBER и DATE.
+        to:
+          type: string
+          description: Конец диапазона для NUMBER и DATE.
+        values:
+          type: array
+          items:
+            type: string
+          description: Набор значений для DICTIONARY.
+        mask:
+          type: integer
+          format: int64
+          description: |
+            Для PERMISSIONS. Условие выполняется, если все биты mask есть в маске
+            пользователя и в маске файла.
+    SearchResponse:
+      type: object
+      required: [totalDocuments, documents, page, size, tookMs]
+      properties:
+        totalDocuments:
+          type: integer
+        totalHits:
+          type: integer
+        page:
+          type: integer
+        size:
+          type: integer
+        tookMs:
+          type: integer
+        documents:
+          type: array
+          items:
+            $ref: '#/components/schemas/Document'
+    Document:
+      type: object
+      required: [contentHash, files, hits]
+      properties:
+        contentHash:
+          type: string
+        title:
+          type: string
+        files:
+          type: array
+          description: Только файлы, доступные пользователю.
+          items:
+            $ref: '#/components/schemas/File'
+        hits:
+          type: array
+          items:
+            $ref: '#/components/schemas/Hit'
+    File:
+      type: object
+      required: [fileId, path]
+      properties:
+        fileId:
+          type: string
+          format: uuid
+        path:
+          type: string
+        attributes:
+          type: object
+          additionalProperties: true
+    Hit:
+      type: object
+      required: [language, layerKind, page, blockId, fragment, words, exactCoordinates]
+      properties:
+        language:
+          type: string
+        layerKind:
+          type: string
+          enum: [ORIGINAL, TRANSLATION]
+        page:
+          type: integer
+          minimum: 1
+        blockId:
+          type: string
+        fragment:
+          type: string
+        fragmentStart:
+          type: integer
+          description: Смещение фрагмента в тексте блока.
+        words:
+          type: array
+          description: Позиции совпавших слов во фрагменте.
+          items:
+            type: object
+            required: [start, end]
+            properties:
+              start:
+                type: integer
+              end:
+                type: integer
+              page:
+                type: integer
+              blockId:
+                type: string
+        bbox:
+          $ref: '#/components/schemas/BBox'
+        exactCoordinates:
+          type: boolean
+        score:
+          type: number
+          format: float
+    BBox:
+      type: object
+      required: [x, y, w, h]
+      properties:
+        x:
+          type: number
+          format: double
+          minimum: 0
+          maximum: 1
+        y:
+          type: number
+          format: double
+          minimum: 0
+          maximum: 1
+        w:
+          type: number
+          format: double
+          exclusiveMinimum: 0
+          maximum: 1
+        h:
+          type: number
+          format: double
+          exclusiveMinimum: 0
+          maximum: 1
